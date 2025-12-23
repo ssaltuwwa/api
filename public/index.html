@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Верхняя панель -->
+    <div class="top-bar">
+        <div class="time">14:30</div>
+        <div class="icons">
+            <span class="signal">📶</span>
+            <span class="wifi">Wi-Fi</span>
+            <span class="battery">100%</span>
+        </div>
+    </div>
+
+    <!-- Заголовок -->
+    <header class="header">
+        <h1><i class="fas fa-chart-line"></i> API Dashboard</h1>
+        <p class="subtitle">Real-time data from multiple sources</p>
+    </header>
+
+    <!-- Основной контент -->
+    <main class="container">
+        <!-- Секция 1: Пользователь -->
+        <section class="card user">
+            <div class="card-header">
+                <h2><i class="fas fa-user"></i> Random User</h2>
+                <button id="fetch-user" class="btn refresh">
+                    <i class="fas fa-redo"></i> Refresh
+                </button>
+            </div>
+            
+            <div class="user-content">
+                <img id="avatar" src="https://images.unsplash.com/photo-1494790108755-2616b786d4d1?w=150" alt="Avatar">
+                <div class="user-info">
+                    <p><strong>Name:</strong> <span id="name">Loading...</span></p>
+                    <p><strong>Gender:</strong> <span id="gender">—</span></p>
+                    <p><strong>Age:</strong> <span id="age">—</span></p>
+                    <p><strong>Location:</strong> <span id="location">—</span></p>
+                    <p><strong>Country:</strong> <span id="country">—</span></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Секция 2: Страна и валюта -->
+        <section class="card country">
+            <h2><i class="fas fa-globe"></i> Country Details</h2>
+            <div class="country-content">
+                <div class="flag-box">
+                    <img id="flag" src="" alt="Flag">
+                    <div>
+                        <p><strong>Capital:</strong> <span id="capital">—</span></p>
+                        <p><strong>Language:</strong> <span id="language">—</span></p>
+                        <p><strong>Currency:</strong> <span id="currency">—</span></p>
+                    </div>
+                </div>
+                
+                <div class="exchange">
+                    <h3><i class="fas fa-chart-line"></i> Exchange Rates</h3>
+                    <div class="rates">
+                        <div class="rate-box">
+                            <span class="currency">USD</span>
+                            <span id="rate-usd" class="value">—</span>
+                        </div>
+                        <div class="rate-box">
+                            <span class="currency">KZT</span>
+                            <span id="rate-kzt" class="value">—</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Секция 3: Новости -->
+        <section class="card news">
+            <div class="card-header">
+                <h2><i class="fas fa-newspaper"></i> Latest News</h2>
+                <span class="badge" id="news-count">5</span>
+            </div>
+            
+            <div id="news-container">
+                <div class="news-item loading">
+                    <div class="news-icon"><i class="fas fa-spinner fa-spin"></i></div>
+                    <div>
+                        <p class="news-title">Loading headlines...</p>
+                        <p class="news-source">Fetching data</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
